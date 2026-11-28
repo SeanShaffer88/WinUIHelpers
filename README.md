@@ -71,3 +71,14 @@ see on Windows 11.
 ## License
 
 MIT © 2026 Sean Shaffer.
+
+## Command line for scripts and local AI (unreleased)
+
+Build with `cargo build --locked --bin winuihelpers-cli`, then run
+`.\target\debug\winuihelpers-cli.exe --help` for all commands, or
+`.\target\debug\winuihelpers-cli.exe windows-info` for a read-only query.
+Queries print a single JSON result on standard output. Errors go to standard
+error; exit code 1 means the query failed, and 2 means the command was invalid.
+Window management stays in the library for the app that owns the window. `window-info` accepts a decimal or `0x`-prefixed handle; it can reveal a private window title.
+
+For scripts that only need one appearance setting, `apps-dark` returns whether Windows apps use dark mode, and `accent` returns the Windows accent color. Commands cannot change your windows.
